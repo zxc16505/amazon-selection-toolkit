@@ -37,7 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("crawl", help="采集榜单并对比上次快照")
     c.add_argument("--markets", nargs="+", default=["com"],
                    help="站点代码，可选 " + " ".join(Config.load().markets.keys()))
-    c.add_argument("--category", default="electronics")
+    c.add_argument("--category", default="sporting-goods/2204481011")
     c.add_argument("--list", dest="list_type", default="bestsellers", choices=list(PATH_OF))
     c.add_argument("--top", type=int, default=30)
     c.add_argument("--force", action="store_true", help="当天已采过仍重新请求（不建议）")
@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--asin", required=True, help="目标商品 ASIN")
     m.add_argument("--competitors", nargs="*", default=[], help="竞品 ASIN，空格分隔")
     m.add_argument("--market", default="com")
-    m.add_argument("--category", default="electronics")
+    m.add_argument("--category", default="sporting-goods/2204481011")
     m.add_argument("--from-html", nargs="+", default=None,
                    help="用本地 HTML 代替网络请求（离线演示/回归用）：第一个是目标品，"
                         "其余当作竞品")
